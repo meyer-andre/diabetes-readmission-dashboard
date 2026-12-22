@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Cópia dos dados em parquet, não usada pelo app nem pelo notebook
+encounters.parquet
