@@ -4,17 +4,24 @@ import streamlit as st
 
 st.header("Reinternação de pacientes com diabetes")
 
-diabetes_data = pd.read_csv("diabetes_hospitals.csv")
+# Leitura e tratamento com cache: sem isso, cada clique relê o CSV inteiro.
+@st.cache_data
+def load_patients():
+    diabetes_data = pd.read_csv("diabetes_hospitals.csv")
 
-# Só a primeira internação de cada paciente: reinternações repetidas
-# de poucos pacientes inflariam a taxa.
-unique_patients = diabetes_data.drop_duplicates(subset="patient_nbr")
+    # Só a primeira internação de cada paciente: reinternações repetidas
+    # de poucos pacientes inflariam a taxa.
+    unique_patients = diabetes_data.drop_duplicates(subset="patient_nbr")
 
-# Exclui óbito e hospice (discharge_disposition_id 11, 13, 14, 19, 20, 21):
-# quem morreu nunca reinterna e derrubaria a taxa.
-alive_unique_patients = unique_patients[
-    ~unique_patients["discharge_disposition_id"].isin([11, 13, 14, 19, 20, 21])
-].copy()
+    # Exclui óbito e hospice (discharge_disposition_id 11, 13, 14, 19, 20, 21):
+    # quem morreu nunca reinterna e derrubaria a taxa.
+    alive_unique_patients = unique_patients[
+        ~unique_patients["discharge_disposition_id"].isin([11, 13, 14, 19, 20, 21])
+    ].copy()
+
+    return alive_unique_patients
+
+alive_unique_patients = load_patients()
 
 # Desafio extra: checkboxes no lugar de botões.
 # Cada gráfico: 1 criar, 2 update_traces, 3 update_layout, 4 mostrar.
