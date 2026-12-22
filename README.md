@@ -48,4 +48,6 @@ streamlit run app.py
 
 ## Live application
 
-Render URL: _(to be added after deployment)_
+Render URL:
+
+https://diabetes-readmission-dashboard.onrender.com
